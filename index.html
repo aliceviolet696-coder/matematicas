@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanSmart - Matemática Financiera</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>💰 FinanSmart</h1>
+        <p>Sistema de Matemática Financiera</p>
+    </div>
+
+    <nav>
+
+        <ul>
+
+            <li><a href="#inicio">Inicio</a></li>
+
+            <li><a href="#valorPresente">Valor Presente</a></li>
+
+            <li><a href="#valorFuturo">Valor Futuro</a></li>
+
+            <li><a href="#interesSimple">Interés Simple</a></li>
+
+            <li><a href="#interesCompuesto">Interés Compuesto</a></li>
+
+            <li><a href="#clientes">Clientes</a></li>
+
+            <li><a href="#credito">Crédito</a></li>
+
+            <li><a href="#costos">Costos y Presupuestos</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section id="inicio" class="banner">
+
+    <h2>Bienvenido</h2>
+
+    <p>
+
+        La Matemática Financiera estudia el valor del dinero a través del tiempo,
+        permitiendo calcular inversiones, préstamos, intereses y amortizaciones.
+
+    </p>
+
+</section>
+
+<!--=========================================-->
+
+<section id="valorPresente" class="contenedor">
+
+<h2>Valor Presente</h2>
+
+<h3>¿Qué es?</h3>
+
+<p>
+
+El valor presente representa el valor actual de una cantidad de dinero que será recibida en el futuro considerando una tasa de interés.
+
+</p>
+
+<h3>Fórmula</h3>
+
+<h1>
+
+VP = VF / (1+i)<sup>n</sup>
+
+</h1>
+
+<h3>Ejemplo</h3>
+
+<p>
+
+¿Cuánto debo invertir hoy para obtener $1500 dentro de 3 años con una tasa del 8%?
+
+</p>
+
+<div class="calculadora">
+
+<label>Valor Futuro</label>
+
+<input type="number" id="vf">
+
+<label>Tasa (%)</label>
+
+<input type="number" id="tvp">
+
+<label>Años</label>
+
+<input type="number" id="nvp">
+
+<button onclick="calcularVP()">
+
+Calcular Valor Presente
+
+</button>
+
+<h3 id="respuestaVP"></h3>
+
+</div>
+
+</section>
+
+<!--=========================================-->
+
+<section id="valorFuturo" class="contenedor">
+
+<h2>Valor Futuro</h2>
+
+<p>
+
+El valor futuro indica cuánto valdrá una inversión después de cierto tiempo considerando una tasa de interés.
+
+</p>
+
+<h2>
+
+VF = VP (1+i)<sup>n</sup>
+
+</h2>
+
+<div class="calculadora">
+
+<label>Valor Presente</label>
+
+<input type="number" id="vp">
+
+<label>Tasa (%)</label>
+
+<input type="number" id="tvf">
+
+<label>Años</label>
+
+<input type="number" id="nvf">
+
+<button onclick="calcularVF()">
+
+Calcular Valor Futuro
+
+</button>
+
+<h3 id="respuestaVF"></h3>
+
+</div>
+
+</section>
+
+<!--=========================================-->
+
+<section id="interesSimple" class="contenedor">
+
+<h2>Interés Simple</h2>
+
+<p>
+
+El interés simple se calcula únicamente sobre el capital inicial.
+
+</p>
+
+<h2>
+
+I = C × i × t
+
+</h2>
+
+<div class="calculadora">
+
+<label>Capital</label>
+
+<input type="number" id="capitalSimple">
+
+<label>Tasa (%)</label>
+
+<input type="number" id="tasaSimple">
+
+<label>Tiempo</label>
+
+<input type="number" id="tiempoSimple">
+
+<button onclick="interesSimple()">
+
+Calcular
+
+</button>
+
+<h3 id="respuestaSimple"></h3>
+
+</div>
+
+</section>
+
+<!--=========================================-->
+
+<section id="interesCompuesto" class="contenedor">
+
+<h2>Interés Compuesto</h2>
+
+<p>
+
+El interés compuesto genera intereses sobre el capital y sobre los intereses acumulados.
+
+</p>
+
+<h2>
+
+VF = C(1+i)<sup>n</sup>
+
+</h2>
+
+<div class="calculadora">
+
+<label>Capital</label>
+
+<input type="number" id="capitalCompuesto">
+
+<label>Tasa (%)</label>
+
+<input type="number" id="tasaCompuesta">
+
+<label>Años</label>
+
+<input type="number" id="tiempoCompuesto">
+
+<button onclick="interesCompuesto()">
+
+Calcular
+
+</button>
+
+<h3 id="respuestaCompuesto"></h3>
+
+</div>
+
+</section>
+<!--==================================================-->
+<!-- CUOTAS Y PAGOS PERIÓDICOS -->
+<!--==================================================-->
+
+<section id="cuotas" class="contenedor">
+
+    <h2>Cuotas y Pagos Periódicos</h2>
+
+    <p>
+        Una cuota es el valor que debe pagarse periódicamente para cancelar un préstamo.
+        Se calcula considerando el capital, la tasa de interés y el número de cuotas.
+    </p>
+
+    <h3>Fórmula</h3>
+
+    <h2>
+        C = P × [ i(1+i)<sup>n</sup> ] / [ (1+i)<sup>n</sup> - 1 ]
+    </h2>
+
+    <div class="calculadora">
+
+        <label>Monto del préstamo</label>
+        <input type="number" id="montoCuota">
+
+        <label>Tasa (%)</label>
+        <input type="number" id="tasaCuota">
+
+        <label>Número de cuotas</label>
+        <input type="number" id="numeroCuotas">
+
+        <button onclick="calcularCuota()">
+            Calcular Cuota
+        </button>
+
+        <h3 id="respuestaCuota"></h3>
+
+    </div>
+
+</section>
+
+<!--==================================================-->
+<!-- REGISTRO DE CLIENTES -->
+<!--==================================================-->
+
+<section id="clientes" class="contenedor">
+
+    <h2>Registro de Clientes</h2>
+
+    <input type="text" id="cedula" placeholder="Cédula">
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="text" id="telefono" placeholder="Teléfono">
+    <input type="email" id="correo" placeholder="Correo electrónico">
+
+    <button onclick="guardarCliente()">
+        Guardar Cliente
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaClientes">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!--==================================================-->
+<!-- SIMULADOR DE CRÉDITO -->
+<!--==================================================-->
+
+<section id="credito" class="contenedor">
+
+    <h2>Simulación de Crédito</h2>
+
+    <label>Cliente</label>
+
+    <input type="text" id="clienteCredito">
+
+    <label>Monto</label>
+
+    <input type="number" id="montoCredito">
+
+    <label>Tasa anual (%)</label>
+
+    <input type="number" id="tasaCredito">
+
+    <label>Meses</label>
+
+    <input type="number" id="mesesCredito">
+
+    <button onclick="simularCredito()">
+
+        Simular Crédito
+
+    </button>
+
+    <h3 id="resultadoCredito"></h3>
+
+</section>
+
+<!--==================================================-->
+<!-- TABLA FRANCESA -->
+<!--==================================================-->
+
+<section class="contenedor">
+
+    <h2>Tabla de Amortización Francesa</h2>
+
+    <button onclick="tablaFrancesa()">
+
+        Generar Tabla
+
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Cuota</th>
+                <th>Pago</th>
+                <th>Capital</th>
+                <th>Interés</th>
+                <th>Saldo</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaFrancesa">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!--==================================================-->
+<!-- TABLA ALEMANA -->
+<!--==================================================-->
+
+<section class="contenedor">
+
+    <h2>Tabla de Amortización Alemana</h2>
+
+    <button onclick="tablaAlemana()">
+
+        Generar Tabla
+
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Cuota</th>
+                <th>Pago</th>
+                <th>Capital</th>
+                <th>Interés</th>
+                <th>Saldo</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaAlemana">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!--==================================================-->
+<!-- REGISTRO DE PAGOS -->
+<!--==================================================-->
+
+<section class="contenedor">
+
+    <h2>Registro de Pagos</h2>
+
+    <input type="text" id="clientePago" placeholder="Cliente">
+
+    <input type="number" id="valorPago" placeholder="Valor pagado">
+
+    <button onclick="registrarPago()">
+
+        Registrar Pago
+
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Cliente</th>
+                <th>Valor</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaPagos">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!--==================================================-->
+<!-- COSTOS Y PRESUPUESTOS -->
+<!--==================================================-->
+
+<section id="costos" class="contenedor">
+
+    <h2>Costos y Presupuestos</h2>
+
+    <h3>Clasificación de Costos</h3>
+
+    <p><b>Costos Fijos:</b> No cambian con el nivel de producción. Ej: alquiler, sueldos administrativos, seguros.</p>
+
+    <p><b>Costos Variables:</b> Varían proporcionalmente con el volumen de producción. Ej: materia prima, mano de obra directa, comisiones.</p>
+
+    <p><b>Costos Directos:</b> Se identifican directamente con el producto. Ej: materia prima, mano de obra directa.</p>
+
+    <p><b>Costos Indirectos:</b> No se identifican directamente y requieren distribución. Ej: alquiler, servicios públicos, depreciación.</p>
+
+    <h3>Calculadora de Costos y Punto de Equilibrio</h3>
+
+    <div class="calculadora">
+
+        <h3>Costos Fijos (mensuales)</h3>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="nombreCF" placeholder="Concepto" style="flex:1;min-width:140px;">
+            <input type="number" id="valorCF" placeholder="Valor $" style="flex:1;min-width:120px;">
+            <button onclick="agregarCostoFijo()" style="margin:0;">+ Agregar</button>
+        </div>
+
+        <table>
+            <thead><tr><th>Concepto</th><th>Valor</th></tr></thead>
+            <tbody id="tablaCF"></tbody>
+        </table>
+
+        <h3>Costos Variables (por unidad)</h3>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="nombreCV" placeholder="Concepto" style="flex:1;min-width:140px;">
+            <input type="number" id="valorCV" placeholder="Valor unitario $" style="flex:1;min-width:120px;">
+            <button onclick="agregarCostoVariable()" style="margin:0;">+ Agregar</button>
+        </div>
+
+        <table>
+            <thead><tr><th>Concepto</th><th>Valor Unitario</th></tr></thead>
+            <tbody id="tablaCV"></tbody>
+        </table>
+
+        <label>Precio de Venta por Unidad ($)</label>
+        <input type="number" id="precioVenta" placeholder="0.00">
+
+        <button onclick="calcularPuntoEquilibrio()">Calcular Punto de Equilibrio</button>
+
+        <h3 id="resultadoCostos" style="color:#0d47a1;font-size:18px;"></h3>
+
+    </div>
+
+    <h3>Costeo de Recetas</h3>
+
+    <div class="calculadora">
+
+        <p>Ingrese los ingredientes para calcular el costo total de la receta y el precio de venta sugerido.</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="nombreIng" placeholder="Ingrediente" style="flex:1;min-width:120px;">
+            <input type="number" id="cantIng" placeholder="Cantidad" style="flex:1;min-width:80px;">
+            <input type="number" id="costoIng" placeholder="Costo unitario $" style="flex:1;min-width:100px;">
+            <button onclick="agregarIngrediente()" style="margin:0;">+ Agregar</button>
+        </div>
+
+        <table>
+            <thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Costo Unit.</th><th>Subtotal</th></tr></thead>
+            <tbody id="tablaIngredientes"></tbody>
+        </table>
+
+        <label>Margen de Ganancia deseado (%)</label>
+        <input type="number" id="margenGanancia" value="30" placeholder="30">
+
+        <button onclick="calcularPrecioReceta()">Calcular Precio de Venta</button>
+
+        <h3 id="resultadoReceta" style="color:#0d47a1;font-size:18px;"></h3>
+
+    </div>
+
+    <h3>Aplicaciones Prácticas</h3>
+
+    <p><b>Sistemas de Costeo Empresarial:</b> Permiten determinar el costo real de productos o servicios, facilitando la fijación de precios y la toma de decisiones estratégicas.</p>
+
+    <p><b>Sistemas de Restaurantes:</b> Herramientas especializadas para el costeo de recetas, control de inventario de insumos y cálculo de márgenes por plato.</p>
+
+    <p><b>Sistemas de Inventario:</b> Control y valoración de existencias usando métodos como PEPS, UEPS o costo promedio ponderado.</p>
+
+    <p><b>Simuladores de Rentabilidad:</b> Modelos que proyectan escenarios de ingresos, costos y utilidades para evaluar la viabilidad de un negocio.</p>
+
+</section>
+
+<!--==================================================-->
+<!-- PIE DE PÁGINA -->
+<!--==================================================-->
+
+<footer>
+
+    <h3>FinanSmart</h3>
+
+    <p>
+        Proyecto de Matemática Financiera desarrollado con HTML, CSS y JavaScript.
+    </p>
+
+    <p>
+        © 2026 - Todos los derechos reservados.
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
